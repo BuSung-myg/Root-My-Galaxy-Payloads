@@ -29,19 +29,22 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.KSU_TOKEN || github.token }}
         run: |
+          set +e
           mkdir -p "$RUNNER_TEMP/ksu_artifacts" out/a06-A065FXXS4AYE2 build/a06-A065FXXS4AYE2
-          gh run download 48070706865 -R docbin/ksu-a065f-lkm-v2 -n kernelsu-lkm-sm-a065f -D "$RUNNER_TEMP/ksu_artifacts/48070706865" 2>/dev/null || true
-          RUN_ID=$(gh run list -R docbin/ksu-a065f-lkm-v2 --status=success --limit=1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)
+          gh run download 48070706865 -R docbin/ksu-a065f-lkm-v2 -n kernelsu-lkm-sm-a065f -D "$RUNNER_TEMP/ksu_artifacts/48070706865"
+          echo "dl_48070706865=$?"
+          RUN_ID=$(gh run list -R docbin/ksu-a065f-lkm-v2 --status=success --limit=1 --json databaseId --jq '.[0].databaseId // empty')
           if [ -n "$RUN_ID" ] && [ "$RUN_ID" != "48070706865" ]; then
-            gh run download "$RUN_ID" -R docbin/ksu-a065f-lkm-v2 -D "$RUNNER_TEMP/ksu_artifacts/$RUN_ID" 2>/dev/null || true
+            gh run download "$RUN_ID" -R docbin/ksu-a065f-lkm-v2 -n kernelsu-lkm-sm-a065f -D "$RUNNER_TEMP/ksu_artifacts/$RUN_ID" ||               gh run download "$RUN_ID" -R docbin/ksu-a065f-lkm-v2 -D "$RUNNER_TEMP/ksu_artifacts/$RUN_ID"
           fi
-          find "$RUNNER_TEMP/ksu_artifacts" -maxdepth 4 -ls 2>/dev/null || true
-          KO_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -iname "*kernelsu*.ko" -type f 2>/dev/null | head -n 1 || true)
-          KSUD_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -iname "*ksud*" -type f 2>/dev/null | head -n 1 || true)
+          find "$RUNNER_TEMP/ksu_artifacts" -type f -ls
+          KO_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -name "kernelsu.ko" -type f | head -n 1)
+          KSUD_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -name "ksud" -type f | head -n 1)
           [ -n "$KO_SRC" ] && cp -f "$KO_SRC" out/a06-A065FXXS4AYE2/kernelsu.ko
           [ -n "$KSUD_SRC" ] && cp -f "$KSUD_SRC" out/a06-A065FXXS4AYE2/ksud
           echo "KO_SRC=${KO_SRC:-missing} KSUD_SRC=${KSUD_SRC:-missing}"
-
+          ls -lh out/a06-A065FXXS4AYE2/
+          set -e
       - name: Build release package
         run: |
           make TARGET=a06-A065FXXS4AYE2 API=34 ANDROID_NDK_HOME="$ANDROID_NDK_HOME" release
