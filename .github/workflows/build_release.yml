@@ -1,0 +1,46 @@
+name: Build Release Package
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools and NDK r26d
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang lld make python3 unzip curl gh
+          NDK_ZIP="$RUNNER_TEMP/android-ndk-r26d-linux.zip"
+          curl -fsSL "https://dl.google.com/android/repository/android-ndk-r26d-linux.zip" -o "$NDK_ZIP"
+          unzip -q "$NDK_ZIP" -d "$RUNNER_TEMP"
+          echo "ANDROID_NDK_HOME=$RUNNER_TEMP/android-ndk-r26d" >> "$GITHUB_ENV"
+
+      - name: Download pre-built artifacts from docbin/ksu-a065f-lkm-v2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ksu_artifacts"
+          RUN_ID=$(gh run list -R docbin/ksu-a065f-lkm-v2 --limit=1 --json databaseId --jq '.[0].databaseId // empty' || true)
+          if [ -n "$RUN_ID" ]; then
+            gh run download "$RUN_ID" -R docbin/ksu-a065f-lkm-v2 -D "$RUNNER_TEMP/ksu_artifacts" || true
+          fi
+          find "$RUNNER_TEMP/ksu_artifacts" -maxdepth 4 -ls || true
+          KO_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -name "kernelsu.ko" -type f | head -n 1 || true)
+          KSUD_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -name "ksud" -type f | head -n 1 || true)
+          mkdir -p out/a06-A065FXXS4AYE2
+          [ -n "$KO_SRC" ] && cp -f "$KO_SRC" out/a06-A065FXXS4AYE2/kernelsu.ko
+          [ -n "$KSUD_SRC" ] && cp -f "$KSUD_SRC" out/a06-A065FXXS4AYE2/ksud
+
+      - name: Build release package
+        run: |
+          make TARGET=a06-A065FXXS4AYE2 API=34 ANDROID_NDK_HOME="$ANDROID_NDK_HOME" release
