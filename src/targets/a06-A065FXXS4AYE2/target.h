@@ -489,9 +489,6 @@
 #ifndef KMALLOC_CACHES
 #define KMALLOC_CACHES 0x0ULL
 #endif
-#ifndef PIPE_SLAB_SIZE
-#define PIPE_SLAB_SIZE 0x1000ULL
-#endif
 #ifndef AF_UNIX
 #define AF_UNIX 0x0ULL
 #endif
