@@ -2,6 +2,29 @@
   "schemaVersion": 2,
   "targets": [
     {
+      "profileId": "a06-A065FXXS4AYE2",
+      "manufacturer": "samsung",
+      "model": "SM-A065F",
+      "device": "a06",
+      "kernelRelease": "4.19.191-29401052-abA065FXXS4AYE2",
+      "kernelVersion": "#1 SMP PREEMPT",
+      "buildDisplay": "UP1A.231005.007.A065FXXS4AYE2",
+      "buildFingerprint": "samsung/a06xx/a06:14/UP1A.231005.007/A065FXXS4AYE2:user/release-keys",
+      "sdk": 34,
+      "abi": "arm64-v8a",
+      "pageSize": 4096,
+      "exploit": {
+        "url": "https://githubusercontent.com/artifacts/a06-A065FXXS4AYE2/cve-2026-43499-app.so",
+        "size": 104128
+      },
+      "kernelsu": {
+        "url": "https://githubusercontent.com/artifacts/kernelsu-a06/ksud-a06-4.19",
+        "size": 5478400,
+        "kmi": "android14-4.19",
+        "managerPackage": "com.rifsxd.ksunext"
+      }
+    },
+    {
       "profileId": "pa3q-S938NKSUACZF1",
       "manufacturer": "samsung",
       "model": "SM-S938N",
