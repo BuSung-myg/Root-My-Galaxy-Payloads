@@ -27,19 +27,19 @@ jobs:
 
       - name: Download pre-built artifacts from docbin/ksu-a065f-lkm-v2
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.KSU_TOKEN || github.token }}
         run: |
-          mkdir -p "$RUNNER_TEMP/ksu_artifacts"
-          RUN_ID=$(gh run list -R docbin/ksu-a065f-lkm-v2 --limit=1 --json databaseId --jq '.[0].databaseId // empty' || true)
+          mkdir -p "$RUNNER_TEMP/ksu_artifacts" out/a06-A065FXXS4AYE2
+          RUN_ID=$(gh run list -R docbin/ksu-a065f-lkm-v2 --limit=1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)
           if [ -n "$RUN_ID" ]; then
-            gh run download "$RUN_ID" -R docbin/ksu-a065f-lkm-v2 -D "$RUNNER_TEMP/ksu_artifacts" || true
+            gh run download "$RUN_ID" -R docbin/ksu-a065f-lkm-v2 -D "$RUNNER_TEMP/ksu_artifacts" 2>/dev/null || true
           fi
-          find "$RUNNER_TEMP/ksu_artifacts" -maxdepth 4 -ls || true
-          KO_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -name "kernelsu.ko" -type f | head -n 1 || true)
-          KSUD_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -name "ksud" -type f | head -n 1 || true)
-          mkdir -p out/a06-A065FXXS4AYE2
+          gh release download -R docbin/ksu-a065f-lkm-v2 -D "$RUNNER_TEMP/ksu_artifacts" 2>/dev/null || true
+          KO_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -name "kernelsu.ko" -type f 2>/dev/null | head -n 1 || true)
+          KSUD_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -name "ksud" -type f 2>/dev/null | head -n 1 || true)
           [ -n "$KO_SRC" ] && cp -f "$KO_SRC" out/a06-A065FXXS4AYE2/kernelsu.ko
           [ -n "$KSUD_SRC" ] && cp -f "$KSUD_SRC" out/a06-A065FXXS4AYE2/ksud
+          echo "KO_SRC=${KO_SRC:-missing} KSUD_SRC=${KSUD_SRC:-missing}"
 
       - name: Build release package
         run: |
