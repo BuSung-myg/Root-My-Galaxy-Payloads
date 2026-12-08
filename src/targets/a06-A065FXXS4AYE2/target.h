@@ -492,9 +492,6 @@
 #ifndef PIPE_SLAB_SIZE
 #define PIPE_SLAB_SIZE 0x1000ULL
 #endif
-#ifndef PIPE_OBJECT_SIZE
-#define PIPE_OBJECT_SIZE 64ULL
-#endif
 #ifndef AF_UNIX
 #define AF_UNIX 0x0ULL
 #endif
