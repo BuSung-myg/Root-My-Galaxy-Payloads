@@ -466,4 +466,22 @@
 #define W0_OFF 0x0ULL
 #endif
 
+
+/* Memory / vmemmap / pipe macros for a06-A065FXXS4AYE2 */
+#ifndef VMEMMAP_START
+#define VMEMMAP_START 0xffffc00000000000ULL
+#endif
+#ifndef STRUCT_PAGE_SIZE
+#define STRUCT_PAGE_SIZE 64ULL
+#endif
+#ifndef PIPE_BUF_FLAG_CAN_MERGE
+#define PIPE_BUF_FLAG_CAN_MERGE 0x10
+#endif
+#ifndef DIRECT_MAP_BASE
+#define DIRECT_MAP_BASE 0ULL
+#endif
+#ifndef DIRECT_MAP_END
+#define DIRECT_MAP_END 0ULL
+#endif
+
 #endif /* TARGET_A06_A065FXXS4AYE2_H */
