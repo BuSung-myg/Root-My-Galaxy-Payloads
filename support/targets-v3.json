@@ -11,11 +11,11 @@
         "4.19.191"
       ],
       "exploit": {
-        "url": "https://githubusercontent.com/artifacts/a06-A065FXXS4AYE2/cve-2026-43499-app.so",
+        "url": "https://raw.https://githubusercontent.comdocbin/Root-My-Galaxy-Payloads/main//artifacts/a06-A065FXXS4AYE2/cve-2026-43499-app.so",
         "size": 104128
       },
       "kernelsu": {
-        "url": "https://githubusercontent.com/artifacts/kernelsu-a06/ksud-a06-4.19",
+        "url": "https://raw.https://githubusercontent.comdocbin/Root-My-Galaxy-Payloads/main//artifacts/kernelsu-a06/ksud-a06-4.19",
         "size": 5478400
       }
     },
