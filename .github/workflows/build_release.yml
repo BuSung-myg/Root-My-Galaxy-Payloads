@@ -29,14 +29,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.KSU_TOKEN || github.token }}
         run: |
-          mkdir -p "$RUNNER_TEMP/ksu_artifacts" out/a06-A065FXXS4AYE2
-          RUN_ID=$(gh run list -R docbin/ksu-a065f-lkm-v2 --limit=1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)
-          if [ -n "$RUN_ID" ]; then
-            gh run download "$RUN_ID" -R docbin/ksu-a065f-lkm-v2 -D "$RUNNER_TEMP/ksu_artifacts" 2>/dev/null || true
+          mkdir -p "$RUNNER_TEMP/ksu_artifacts" out/a06-A065FXXS4AYE2 build/a06-A065FXXS4AYE2
+          gh run download 48070706865 -R docbin/ksu-a065f-lkm-v2 -n kernelsu-lkm-sm-a065f -D "$RUNNER_TEMP/ksu_artifacts/48070706865" 2>/dev/null || true
+          RUN_ID=$(gh run list -R docbin/ksu-a065f-lkm-v2 --status=success --limit=1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)
+          if [ -n "$RUN_ID" ] && [ "$RUN_ID" != "48070706865" ]; then
+            gh run download "$RUN_ID" -R docbin/ksu-a065f-lkm-v2 -D "$RUNNER_TEMP/ksu_artifacts/$RUN_ID" 2>/dev/null || true
           fi
-          gh release download -R docbin/ksu-a065f-lkm-v2 -D "$RUNNER_TEMP/ksu_artifacts" 2>/dev/null || true
-          KO_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -name "kernelsu.ko" -type f 2>/dev/null | head -n 1 || true)
-          KSUD_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -name "ksud" -type f 2>/dev/null | head -n 1 || true)
+          find "$RUNNER_TEMP/ksu_artifacts" -maxdepth 4 -ls 2>/dev/null || true
+          KO_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -iname "*kernelsu*.ko" -type f 2>/dev/null | head -n 1 || true)
+          KSUD_SRC=$(find "$RUNNER_TEMP/ksu_artifacts" -iname "*ksud*" -type f 2>/dev/null | head -n 1 || true)
           [ -n "$KO_SRC" ] && cp -f "$KO_SRC" out/a06-A065FXXS4AYE2/kernelsu.ko
           [ -n "$KSUD_SRC" ] && cp -f "$KSUD_SRC" out/a06-A065FXXS4AYE2/ksud
           echo "KO_SRC=${KO_SRC:-missing} KSUD_SRC=${KSUD_SRC:-missing}"
@@ -44,3 +45,9 @@ jobs:
       - name: Build release package
         run: |
           make TARGET=a06-A065FXXS4AYE2 API=34 ANDROID_NDK_HOME="$ANDROID_NDK_HOME" release
+
+      - name: Assemble release bundle
+        run: |
+          cp -f build/a06-A065FXXS4AYE2/cve-2026-43499-app.release.so out/a06-A065FXXS4AYE2/
+          tar -czf release-a06-A065FXXS4AYE2.tar.gz -C out a06-A065FXXS4AYE2
+          ls -lh out/a06-A065FXXS4AYE2 release-a06-A065FXXS4AYE2.tar.gz
