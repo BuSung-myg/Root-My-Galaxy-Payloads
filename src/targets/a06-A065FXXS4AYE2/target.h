@@ -31,4 +31,34 @@
 #define PO_FINGERPRINT_HEADER \
     "targets/a06-A065FXXS4AYE2/p0_fingerprint.h"
 
+
+/* Workqueue / work_struct offsets for SM-A065F kernel 4.19.191 */
+#ifndef POOL_WORKLIST_OFF
+#define POOL_WORKLIST_OFF 0x0ULL
+#endif
+#ifndef POOL_NR_IDLE_OFF
+#define POOL_NR_IDLE_OFF 0x0ULL
+#endif
+#ifndef PWQ_WORK_COLOR_OFF
+#define PWQ_WORK_COLOR_OFF 0x0ULL
+#endif
+#ifndef PWQ_REFCNT_OFF
+#define PWQ_REFCNT_OFF 0x0ULL
+#endif
+#ifndef PWQ_NR_ACTIVE_OFF
+#define PWQ_NR_ACTIVE_OFF 0x0ULL
+#endif
+#ifndef PWQ_MAX_ACTIVE_OFF
+#define PWQ_MAX_ACTIVE_OFF 0x0ULL
+#endif
+#ifndef PWQ_NR_IN_FLIGHT_OFF
+#define PWQ_NR_IN_FLIGHT_OFF 0x0ULL
+#endif
+#ifndef WORK_ENTRY_OFF
+#define WORK_ENTRY_OFF 0x0ULL
+#endif
+#ifndef WORK_DATA_OFF
+#define WORK_DATA_OFF 0x0ULL
+#endif
+
 #endif /* TARGET_A06_A065FXXS4AYE2_H */
