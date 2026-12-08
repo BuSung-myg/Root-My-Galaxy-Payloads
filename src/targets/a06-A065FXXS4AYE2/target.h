@@ -273,9 +273,6 @@
 #ifndef FOPS_SPLICE_READ_OFF
 #define FOPS_SPLICE_READ_OFF 0x0ULL
 #endif
-#ifndef FOPS_TABLE_OFF
-#define FOPS_TABLE_OFF 0x0ULL
-#endif
 #ifndef FOPS_UNLOCKED_IOCTL_OFF
 #define FOPS_UNLOCKED_IOCTL_OFF 0x0ULL
 #endif
@@ -326,9 +323,6 @@
 #endif
 #ifndef PAGE_SLAB_CACHE_OFF
 #define PAGE_SLAB_CACHE_OFF 0x0ULL
-#endif
-#ifndef PHYSRW_PROOF_OFF
-#define PHYSRW_PROOF_OFF 0x0ULL
 #endif
 #ifndef PREPARE_KERNEL_CRED_OFF
 #define PREPARE_KERNEL_CRED_OFF 0x0ULL
@@ -482,6 +476,126 @@
 #endif
 #ifndef DIRECT_MAP_END
 #define DIRECT_MAP_END 0ULL
+#endif
+
+
+/* Pipe / kmalloc constants for a06-A065FXXS4AYE2 */
+#ifndef PIPE_BUFFER_SLOTS
+#define PIPE_BUFFER_SLOTS 16
+#endif
+#ifndef ANON_PIPE_BUF_OPS
+#define ANON_PIPE_BUF_OPS 0x0ULL
+#endif
+#ifndef KMALLOC_CACHES
+#define KMALLOC_CACHES 0x0ULL
+#endif
+#ifndef PIPE_SLAB_SIZE
+#define PIPE_SLAB_SIZE 0x1000ULL
+#endif
+#ifndef PIPE_OBJECT_SIZE
+#define PIPE_OBJECT_SIZE 64ULL
+#endif
+#ifndef AF_UNIX
+#define AF_UNIX 0x0ULL
+#endif
+#ifndef APP_EXACT_PIPE_BUFFER_ONLY
+#define APP_EXACT_PIPE_BUFFER_ONLY 0x0ULL
+#endif
+#ifndef APP_PHYS_P0_ORACLE
+#define APP_PHYS_P0_ORACLE 0x0ULL
+#endif
+#ifndef APP_PHYS_VIRTUAL_BASE_ORACLE
+#define APP_PHYS_VIRTUAL_BASE_ORACLE 0x0ULL
+#endif
+#ifndef APP_REQUIRE_FRESH_P0_SESSION
+#define APP_REQUIRE_FRESH_P0_SESSION 0x0ULL
+#endif
+#ifndef APP_S928_STABLE_RACE
+#define APP_S928_STABLE_RACE 0x0ULL
+#endif
+#ifndef ASHMEM_MISC_FOPS
+#define ASHMEM_MISC_FOPS 0x0ULL
+#endif
+#ifndef AT_FDCWD
+#define AT_FDCWD 0x0ULL
+#endif
+#ifndef CMSG_DATA
+#define CMSG_DATA 0x0ULL
+#endif
+#ifndef CMSG_LEN
+#define CMSG_LEN 0x0ULL
+#endif
+#ifndef CMSG_SPACE
+#define CMSG_SPACE 0x0ULL
+#endif
+#ifndef F_SETPIPE_SZ
+#define F_SETPIPE_SZ 0x0ULL
+#endif
+#ifndef GATE
+#define GATE 0x0ULL
+#endif
+#ifndef KS_LEAK_ONLY
+#define KS_LEAK_ONLY 0x0ULL
+#endif
+#ifndef ORACLE
+#define ORACLE 0x0ULL
+#endif
+#ifndef O_CLOEXEC
+#define O_CLOEXEC 0x0ULL
+#endif
+#ifndef P0_FINGERPRINT_HEADER
+#define P0_FINGERPRINT_HEADER 0x0ULL
+#endif
+#ifndef P0_FINGERPRINT_WORDS
+#define P0_FINGERPRINT_WORDS 0x0ULL
+#endif
+#ifndef PHYS64_NEXT
+#define PHYS64_NEXT 0x0ULL
+#endif
+#ifndef PHYS64_SEED
+#define PHYS64_SEED 0x0ULL
+#endif
+#ifndef PHYSRW_PROOF_OFF
+#define PHYSRW_PROOF_OFF 0x0ULL
+#endif
+#ifndef PHYS_READ_TAG
+#define PHYS_READ_TAG 0x0ULL
+#endif
+#ifndef PHYS_WRITE_TAG
+#define PHYS_WRITE_TAG 0x0ULL
+#endif
+#ifndef PIPE
+#define PIPE 0x0ULL
+#endif
+#ifndef PR_SET_NAME
+#define PR_SET_NAME 0x0ULL
+#endif
+#ifndef PR_SET_PDEATHSIG
+#define PR_SET_PDEATHSIG 0x0ULL
+#endif
+#ifndef SCM_RIGHTS
+#define SCM_RIGHTS 0x0ULL
+#endif
+#ifndef SIGKILL
+#define SIGKILL 0x0ULL
+#endif
+#ifndef SOCK_CLOEXEC
+#define SOCK_CLOEXEC 0x0ULL
+#endif
+#ifndef SOCK_STREAM
+#define SOCK_STREAM 0x0ULL
+#endif
+#ifndef SOL_SOCKET
+#define SOL_SOCKET 0x0ULL
+#endif
+#ifndef STDERR_FILENO
+#define STDERR_FILENO 0x0ULL
+#endif
+#ifndef STDIN_FILENO
+#define STDIN_FILENO 0x0ULL
+#endif
+#ifndef SYSCHK
+#define SYSCHK 0x0ULL
 #endif
 
 #endif /* TARGET_A06_A065FXXS4AYE2_H */
